@@ -1,50 +1,47 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="utf-8" />
-    <title>Widget Debug</title>
+<?xml version="1.0" encoding="utf-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:widget="http://www.netvibes.com/ns/">
 
-    <script type="text/javascript" src="https://uwa.netvibes.com/lib/c/UWA/js/UWA_Standalone_Alone.js"></script>
+    <head>
+        <title>CPE EMED - Sample Widget</title>
 
-    <style>
-        body { font-family: '3ds', sans-serif; background: #e2e4e7; padding: 20px; }
-        .status-card { 
-            background: white; border-radius: 4px; padding: 15px; 
-            border-top: 5px solid #005686; box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        <meta name="author" content="Dassault Systèmes Euromed CPE team" />
+        <meta name="description" content="" />
+        <meta name="apiVersion" content="1.0" />
+        <meta name="debugMode" content="true" />
+        <meta name="strictMode" content="false" />
+
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <!-- Application Preferences -->
+        <widget:preferences>          
+        </widget:preferences>
+        
+        <script src="./scripts/main.js"></script>
+
+    </head>
+
+    <body >
+        <h1>Welcome to the 3DEXPERIENCE WEB SERVICES CPE EMED Workshop</h1>
+        <h2>Simple example of using WAFData to call a 3DEXPERIENCE Web Services to get the security contexts available to the user.</h2>
+        <ol>
+            <li>Open the widget menu - note that right after loading there are no Preferences available.</li>
+            <li>Click on the Refresh menu entry</li>
+            <li>Now check that the Preferences is now available on the widget menu with a list of security contexts.</li>
+        </ol>
+    </body>
+
+	<!-- Widget Initialization -->
+	<script type="text/javascript">
+        function widgetLoading() {
+            if (widget) {
+                executeInitWidget(widget);
+			} else {
+				setTimeout(widgetLoading, 100); //Wait for widget object to be added correctly
+			}
         }
-        .success { color: green; font-weight: bold; }
-    </style>
-</head>
-<body>
-
-    <div class="status-card">
-        <h2>Estado del Widget</h2>
-        <div id="debug-info">Esperando inicialización...</div>
-        <button onclick="probarBoton()" style="margin-top:10px">Probar interacción</button>
-    </div>
-
-    <script type="text/javascript">
-        // Función de inicio
-        function start() {
-            var info = document.getElementById('debug-info');
-            
-            if (typeof widget !== 'undefined') {
-                info.innerHTML = '<p class="success">✅ Objeto "widget" detectado correctamente.</p>';
-                info.innerHTML += '<p>Plataforma: 3DEXPERIENCE / UWA</p>';
-                
-                // Configurar el título del widget en la barra superior
-                widget.setTitle("Mi Widget OK");
-            } else {
-                info.innerHTML = '<p style="color:red">❌ Error: Objeto "widget" no encontrado.</p>';
-            }
-        }
-
-        function probarBoton() {
-            alert("El JavaScript está vivo");
-        }
-
-        // Ejecutar de inmediato al cargar la ventana
-        window.onload = start;
+		widgetLoading();
     </script>
-</body>
 </html>
