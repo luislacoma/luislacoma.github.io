@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:widget="http://www.netvibes.com/ns/">
+<head>
+    <title>Mi Primer Widget 3DEXPERIENCE</title>
+
+    <meta name="author" content="Tu Nombre" />
+    <meta name="description" content="Un widget de ejemplo para 3DEXPERIENCE" />
+
+    <link rel="stylesheet" type="text/css" href="https://uwa.netvibes.com/lib/c/UWA/assets/css/standalone.css" />
+    
+    <widget:preferences>
+        <widget:preference name="user_name" type="text" label="Introduce tu nombre" defaultValue="Innovador" />
+    </widget:preferences>
+
+    <style>
+        .widget-body {
+            font-family: '3ds', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            background-color: #f1f1f1;
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        button {
+            background-color: #005686;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+        button:hover { background-color: #3d81ad; }
+    </style>
+
+    <script type="text/javascript">
+        /* Global widget object provided by the UWA framework */
+        widget.addEvent('onLoad', function() {
+            var myName = widget.getValue('user_name');
+            var container = widget.body;
+
+            // Dibujar el contenido inicial
+            container.innerHTML = `
+                <div class="widget-body">
+                    <div class="card">
+                        <h2>¡Hola, ${myName}!</h2>
+                        <p>Bienvenido a tu widget en 3DEXPERIENCE.</p>
+                        <button id="btnAction">Púlsame</button>
+                    </div>
+                </div>
+            `;
+
+            // Agregar evento al botón
+            container.querySelector('#btnAction').addEventListener('click', function() {
+                alert('¡Widget interactuando correctamente!');
+            });
+        });
+
+        // Actualizar si el usuario cambia las preferencias
+        widget.addEvent('onRefresh', function() {
+            location.reload();
+        });
+    </script>
+</head>
+<body>
+    <p>Cargando aplicación...</p>
+</body>
+</html>
